@@ -9,6 +9,10 @@ from dotenv import load_dotenv
 
 
 load_dotenv()
+try:
+    os.environ["ZHIPU_API_KEY"] = st.secrets["ZHIPU_API_KEY"]
+except Exception:
+    pass
 
 emb = OpenAIEmbeddings(
     model="embedding-3",
@@ -24,7 +28,8 @@ llm = ChatOpenAI(
 )
 judge = ChatPromptTemplate.from_template(
     "判断下面的资料能否回答这个问题。只输出一个0到10的数字，不要解释。\n\n"
-    "问题：{question}\n资料：{doc}")
+    "问题：{question}\n资料：{doc}")\
+
 
 judge_chain = judge|llm
 
