@@ -1,5 +1,7 @@
 # 知识库问答（RAG Demo）
 **在线体验：** https://bomm-rag-demo-qjvivbqggi8bu5ry5o4a8c.streamlit.app/#16155d3d
+![首页](docs/demo1.png)
+![问答和依据](docs/demo2.png)
 
 把一个文档变成一个能追问的问答机器人：答得出来就给答案和依据，答不出来就明说"资料里没有"。
 
