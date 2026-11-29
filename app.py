@@ -79,7 +79,7 @@ if st.button("提问"):
     else:
         with st.spinner("正在检索并思考..."):
             vec = emb.embed_query(question)
-            result = col.query(query_embeddings=[vec], n_results=8)
+            result = col.query(query_embeddings=[vec], n_results=12)
             docs = result["documents"][0]
 
         scored = []
