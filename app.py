@@ -41,7 +41,7 @@ answer_prompt = ChatPromptTemplate.from_template(
 answer_chain = answer_prompt | llm
 @st.cache_resource
 def load_col():
-    with open("doc.txt", encoding="utf-8") as f:
+    with open("db.txt", encoding="utf-8") as f:
         content = f.read()
 
     splitter = RecursiveCharacterTextSplitter(
@@ -50,9 +50,10 @@ def load_col():
         separators=["\n\n", "\n", "。", "！", "？", "；", "，", " ", ""],
     )
     chunks2 = splitter.split_text(content)
+    chunks2 = [c for c in chunks2 if len(c.strip()) >= 10]
 
     client = chromadb.PersistentClient(path="./chroma_db")
-    col = client.get_or_create_collection("doc_v3")
+    col = client.get_or_create_collection("db_v1")
 
     if col.count() == 0:
         vecs = emb.embed_documents(chunks2)
