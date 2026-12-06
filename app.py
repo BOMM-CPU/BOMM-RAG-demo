@@ -109,18 +109,24 @@ if st.button("提问"):
                 for s, doc in scored:
                     st.write(f"得分 {s}：{doc[:20]}")
 
-            context = ""
-            for s, doc in scored:
-                if s >= 5:
-                    context += doc + "\n\n"
-
-            if context == "":
-                st.write("知识库里没有找到相关资料，这个问题我答不了。")
-            else:
-                answer = answer_chain.invoke({"context": context, "question": question})
-                st.write(answer.content)
-
-                st.write("依据的材料：")
+                good = []
                 for s, doc in scored:
                     if s >= 5:
+                        good.append((s, doc))
+
+                good.sort(reverse=True)
+                good = good[:3]
+
+                context = ""
+                for s, doc in good:
+                    context += doc + "\n\n"
+
+                if context == "":
+                    st.write("知识库里没有找到相关资料，这个问题我答不了。")
+                else:
+                    answer = answer_chain.invoke({"context": context, "question": question})
+                    st.write(answer.content)
+
+                    st.write("依据的材料：")
+                    for s, doc in good:
                         st.write(f"[{s} 分] {doc}")
